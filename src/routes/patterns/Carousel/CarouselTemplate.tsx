@@ -74,6 +74,10 @@ const renderCards = (): JSX.Element[] =>
     <DSLinkCard
       key={card.heading}
       className={styles.card}
+      cardClassNames={{
+        descriptionWrapper: styles['card-description'],
+        metaDataWrapper: styles['card-meta-data'],
+      }}
       href='#'
       heading={card.heading}
       description={card.description}

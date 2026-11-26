@@ -3,6 +3,11 @@ import { createFileRoute } from '@tanstack/react-router';
 import { type JSX } from 'react';
 import styles from './LinkCardGrid.module.scss';
 
+const cardClassNames = {
+  descriptionWrapper: styles['card-description'],
+  metaDataWrapper: styles['card-meta-data'],
+};
+
 const LinkCardGridPattern = (): JSX.Element => {
   return (
     <div className={styles.page}>
@@ -16,6 +21,7 @@ const LinkCardGridPattern = (): JSX.Element => {
               href='#'
               heading='Charging and energy management in the STIHL AP system'
               className={styles['card-item']}
+              cardClassNames={cardClassNames}
               description='Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.'
               mediaArea={
                 <img
@@ -38,6 +44,7 @@ const LinkCardGridPattern = (): JSX.Element => {
               href='#'
               heading='Professional careers: Working at STIHL'
               className={styles['card-item']}
+              cardClassNames={cardClassNames}
               description='Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.'
               mediaArea={
                 <img
@@ -58,6 +65,7 @@ const LinkCardGridPattern = (): JSX.Element => {
               href='#'
               heading='STIHL AP battery technology and performance'
               className={styles['card-item']}
+              cardClassNames={cardClassNames}
               description='The STIHL AP battery system convinces with its high performance and versatility.'
               mediaArea={
                 <img
@@ -78,6 +86,7 @@ const LinkCardGridPattern = (): JSX.Element => {
               href='#'
               heading='STIHL Product Guides & Tips'
               className={styles['card-item']}
+              cardClassNames={cardClassNames}
               mediaArea={
                 <img
                   src='/card-example-image-4.webp'
@@ -97,6 +106,7 @@ const LinkCardGridPattern = (): JSX.Element => {
               href='#'
               heading='STIHL Chainsaw buying guide'
               className={styles['card-item']}
+              cardClassNames={cardClassNames}
               mediaArea={
                 <img
                   src='/card-example-image-5.webp'
@@ -116,6 +126,7 @@ const LinkCardGridPattern = (): JSX.Element => {
               href='#'
               heading='Hobby gardening with STIHL'
               className={styles['card-item']}
+              cardClassNames={cardClassNames}
               description='Hobby gardening with STIHL offers a range of tools designed for ease of use and efficiency, perfect for maintaining your garden with professional quality.'
               mediaArea={
                 <img
@@ -136,6 +147,7 @@ const LinkCardGridPattern = (): JSX.Element => {
               href='#'
               heading='How to start a STIHL chainsaw'
               className={styles['card-item']}
+              cardClassNames={cardClassNames}
               metaData={'March 15, 2025 • 5 min read'}
               flags={['Chainsaw', 'Tutorial']}
               flagListAriaLabel='Categories'
@@ -162,6 +174,7 @@ const LinkCardGridPattern = (): JSX.Element => {
               flags={['Arborist', 'Tools', 'Professional']}
               flagListAriaLabel='Categories'
               className={styles['card-item']}
+              cardClassNames={cardClassNames}
               description='Tree care professionals know that with lightweight maneuverability and efficient power, STIHL arborist equipment is ideal for in-tree work. With a wide selection of tools and protective gear to choose from, STIHL helps you take productivity and safety to new heights.'
               mediaArea={
                 <img

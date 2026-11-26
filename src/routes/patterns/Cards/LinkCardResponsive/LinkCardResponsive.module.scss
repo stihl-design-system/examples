@@ -103,3 +103,13 @@
     max-width: 180px;
   }
 }
+
+// Limit description and meta data text to 3 lines with ellipsis
+.card-description,
+.card-meta-data {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+}

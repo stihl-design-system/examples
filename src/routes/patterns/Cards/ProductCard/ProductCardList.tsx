@@ -5,13 +5,13 @@ import {
   DSCheckbox,
   DSFlag,
   DSHeading,
+  DSRating,
 } from '@stihl-design-system/components';
 import { createFileRoute } from '@tanstack/react-router';
 import { type JSX } from 'react';
 import { BatteryIcon } from './BatteryIcon/-BatteryIcon';
 import { Price } from './Price/-Price';
 import styles from './ProductCardList.module.scss';
-import { Rating } from './Rating/-Rating';
 import { Status } from './Status/-Status';
 
 /**
@@ -19,7 +19,7 @@ import { Status } from './Status/-Status';
  *
  * This is just an example and can be adjusted to fit your needs.
  *
- * !! The used components inside the card (e.g. Rating, Price, Status) are currently not part of the design system
+ * !! The used components inside the card (e.g. Price, Status) are currently not part of the design system
  * !! and are only implemented for demonstration purposes. They can be replaced with any other components or custom implementations as needed. !!
  *
  */
@@ -63,12 +63,11 @@ const ProductCardListPattern = (): JSX.Element => {
                 >
                   MS 261 C-M
                 </DSHeading>
-                {/* Example implementation of a rating component. Replace with your own rating component if needed. */}
-                <Rating
+                <DSRating
                   className={styles.rating}
+                  hideLabel
                   value={4.3}
-                  aria={{ 'aria-label': 'Rating: 4.3 out of 5' }}
-                  count={64}
+                  reviewCount={64}
                 />
                 <div className={styles.category}>Chainsaws</div>
                 <div className={styles.descriptionMobile}>
@@ -110,6 +109,7 @@ const ProductCardListPattern = (): JSX.Element => {
                     variant='outline'
                     iconName='heart'
                     className={styles.favoriteButton}
+                    onClick={() => console.log('Add to favorites')}
                   >
                     Add to favorites
                   </DSButton>
@@ -159,11 +159,11 @@ const ProductCardListPattern = (): JSX.Element => {
                 >
                   MS 172
                 </DSHeading>
-                <Rating
+                <DSRating
                   className={styles.rating}
+                  hideLabel
                   value={4.8}
-                  aria={{ 'aria-label': 'Rating: 4.8 out of 5' }}
-                  count={112}
+                  reviewCount={112}
                 />
                 <div className={styles.category}>Chainsaws</div>
                 <div className={styles.descriptionMobile}>
@@ -203,6 +203,7 @@ const ProductCardListPattern = (): JSX.Element => {
                     variant='outline'
                     iconName='heart'
                     className={styles.favoriteButton}
+                    onClick={() => console.log('Add to favorites')}
                   >
                     Add to favorites
                   </DSButton>
@@ -252,11 +253,11 @@ const ProductCardListPattern = (): JSX.Element => {
                   MSA 80 C-B Akku-Motorsäge, mit Akku AK 30 S und Ladekabel AL
                   10
                 </DSHeading>
-                <Rating
+                <DSRating
                   className={styles.rating}
+                  hideLabel
                   value={4.6}
-                  aria={{ 'aria-label': 'Rating: 4.6 out of 5' }}
-                  count={39}
+                  reviewCount={39}
                 />
                 <div className={styles.category}>Chainsaws</div>
                 <div className={styles.descriptionMobile}>
@@ -303,6 +304,7 @@ const ProductCardListPattern = (): JSX.Element => {
                     variant='outline'
                     iconName='heart'
                     className={styles.favoriteButton}
+                    onClick={() => console.log('Add to favorites')}
                   >
                     Add to favorites
                   </DSButton>
@@ -348,11 +350,11 @@ const ProductCardListPattern = (): JSX.Element => {
                 >
                   MSA 80 C-B
                 </DSHeading>
-                <Rating
+                <DSRating
                   className={styles.rating}
+                  hideLabel
                   value={4.9}
-                  aria={{ 'aria-label': 'Rating: 4.9 out of 5' }}
-                  count={87}
+                  reviewCount={87}
                 />
                 <div className={styles.category}>Chainsaws</div>
                 <div className={styles.descriptionMobile}>
@@ -399,6 +401,7 @@ const ProductCardListPattern = (): JSX.Element => {
                     variant='outline'
                     iconName='heart'
                     className={styles.favoriteButton}
+                    onClick={() => console.log('Add to favorites')}
                   >
                     Add to favorites
                   </DSButton>
@@ -447,11 +450,11 @@ const ProductCardListPattern = (): JSX.Element => {
                 >
                   Socken STRIPES 3er Set Schwarz / Weiß / Grau
                 </DSHeading>
-                <Rating
+                <DSRating
                   className={styles.rating}
+                  hideLabel
                   value={4.5}
-                  aria={{ 'aria-label': 'Rating: 4.5 out of 5' }}
-                  count={154}
+                  reviewCount={154}
                 />
                 <div className={styles.category}>Merchandise</div>
                 <div className={styles.descriptionMobile}>
@@ -499,6 +502,7 @@ const ProductCardListPattern = (): JSX.Element => {
                     variant='outline'
                     iconName='heart'
                     className={styles.favoriteButton}
+                    onClick={() => console.log('Add to favorites')}
                   >
                     Add to favorites
                   </DSButton>
@@ -536,11 +540,11 @@ const ProductCardListPattern = (): JSX.Element => {
                 >
                   RT 4112 SZ
                 </DSHeading>
-                <Rating
+                <DSRating
                   className={styles.rating}
+                  hideLabel
                   value={4.7}
-                  aria={{ 'aria-label': 'Rating: 4.7 out of 5' }}
-                  count={73}
+                  reviewCount={73}
                 />
                 <div className={styles.category}>Riding Lawn Mowers</div>
                 <div className={styles.descriptionMobile}>
@@ -587,6 +591,7 @@ const ProductCardListPattern = (): JSX.Element => {
                     variant='outline'
                     iconName='heart'
                     className={styles.favoriteButton}
+                    onClick={() => console.log('Add to favorites')}
                   >
                     Add to favorites
                   </DSButton>
@@ -624,11 +629,11 @@ const ProductCardListPattern = (): JSX.Element => {
                 >
                   HLA 40 ohne Akku und Ladegerät
                 </DSHeading>
-                <Rating
+                <DSRating
                   className={styles.rating}
+                  hideLabel
                   value={5.0}
-                  aria={{ 'aria-label': 'Rating: 5.0 out of 5' }}
-                  count={98}
+                  reviewCount={98}
                 />
                 <div className={styles.category}>Pole pruner</div>
                 <div className={styles.descriptionMobile}>
@@ -675,6 +680,7 @@ const ProductCardListPattern = (): JSX.Element => {
                     variant='outline'
                     iconName='heart'
                     className={styles.favoriteButton}
+                    onClick={() => console.log('Add to favorites')}
                   >
                     Add to favorites
                   </DSButton>

@@ -7,13 +7,13 @@ import {
   DSCheckbox,
   DSFlag,
   DSHeading,
+  DSRating,
 } from '@stihl-design-system/components';
 import { createFileRoute } from '@tanstack/react-router';
 import { type JSX } from 'react';
 import { BatteryIcon } from './BatteryIcon/-BatteryIcon';
 import { Price } from './Price/-Price';
 import styles from './ProductCardGrid.module.scss';
-import { Rating } from './Rating/-Rating';
 import { Status } from './Status/-Status';
 
 /**
@@ -21,7 +21,7 @@ import { Status } from './Status/-Status';
  *
  * This is just an example and can be adjusted to fit your needs.
  *
- * !! The used components inside the card (e.g. Rating, Price, Status) are currently not part of the design system
+ * !! The used components inside the card (e.g. Price, Status) are currently not part of the design system
  * !! and are only implemented for demonstration purposes. They can be replaced with any other components or custom implementations as needed. !!
  *
  */
@@ -71,12 +71,11 @@ const ProductCardGridPattern = (): JSX.Element => {
                 >
                   MS 261 C-M
                 </DSHeading>
-                {/* Example implementation of a rating component. Replace with your own rating component if needed. */}
-                <Rating
+                <DSRating
                   className={styles.rating}
+                  hideLabel
                   value={4.3}
-                  aria={{ 'aria-label': 'Rating: 4.3 out of 5' }}
-                  count={64}
+                  reviewCount={64}
                 />
                 <div className={styles.category}>Chainsaws</div>
                 <div className={styles.description}>
@@ -96,12 +95,11 @@ const ProductCardGridPattern = (): JSX.Element => {
                 <div>
                   <DSButtonRound
                     size='medium'
-                    aria={{ 'aria-label': 'Add to cart' }}
                     iconName='cart-plus'
                     variant='highlight'
                     onClick={() => console.log('Add to cart')}
                   >
-                    Shop
+                    Add to cart
                   </DSButtonRound>
                 </div>
               </DSActionCard.Footer>
@@ -125,7 +123,7 @@ const ProductCardGridPattern = (): JSX.Element => {
                     alt='MS 261 C-M product image 3'
                   />
                 </DSCarousel>
-                {/* 
+                {/*
                   Since a product can have multiple battery options, we use a list to provide information about each battery type.
                   Make sure to use an appropriate aria-label for the list to describe its content for screen readers.
                 */}
@@ -143,6 +141,7 @@ const ProductCardGridPattern = (): JSX.Element => {
                     size='small'
                     variant='ghost'
                     iconName='heart'
+                    onClick={() => console.log('Add to favorites')}
                   >
                     Add to favorites
                   </DSButton>
@@ -172,11 +171,11 @@ const ProductCardGridPattern = (): JSX.Element => {
                 >
                   MS 172
                 </DSHeading>
-                <Rating
+                <DSRating
                   className={styles.rating}
+                  hideLabel
                   value={4.8}
-                  aria={{ 'aria-label': 'Rating: 4.8 out of 5' }}
-                  count={112}
+                  reviewCount={112}
                 />
                 <div className={styles.category}>Chainsaws</div>
                 <div className={styles.description}>
@@ -195,12 +194,11 @@ const ProductCardGridPattern = (): JSX.Element => {
                 <div>
                   <DSButtonRound
                     size='medium'
-                    aria={{ 'aria-label': 'Add to cart' }}
                     iconName='cart-plus'
                     variant='highlight'
                     onClick={() => console.log('Add to cart')}
                   >
-                    Shop
+                    Add to cart
                   </DSButtonRound>
                 </div>
               </DSActionCard.Footer>
@@ -239,6 +237,7 @@ const ProductCardGridPattern = (): JSX.Element => {
                     size='small'
                     variant='ghost'
                     iconName='heart'
+                    onClick={() => console.log('Add to favorites')}
                   >
                     Add to favorites
                   </DSButton>
@@ -270,11 +269,11 @@ const ProductCardGridPattern = (): JSX.Element => {
                   MSA 80 C-B Akku-Motorsäge, mit Akku AK 30 S und Ladekabel AL
                   10
                 </DSHeading>
-                <Rating
+                <DSRating
                   className={styles.rating}
+                  hideLabel
                   value={4.6}
-                  aria={{ 'aria-label': 'Rating: 4.6 out of 5' }}
-                  count={39}
+                  reviewCount={39}
                 />
                 <div className={styles.category}>Chainsaws</div>
                 <div className={styles.description}>
@@ -301,12 +300,11 @@ const ProductCardGridPattern = (): JSX.Element => {
                 <div>
                   <DSButtonRound
                     size='medium'
-                    aria={{ 'aria-label': 'Add to cart' }}
                     iconName='cart-plus'
                     variant='highlight'
                     onClick={() => console.log('Add to cart')}
                   >
-                    Shop
+                    Add to cart
                   </DSButtonRound>
                 </div>
               </DSActionCard.Footer>
@@ -342,6 +340,7 @@ const ProductCardGridPattern = (): JSX.Element => {
                     size='small'
                     variant='ghost'
                     iconName='heart'
+                    onClick={() => console.log('Add to favorites')}
                   >
                     Add to favorites
                   </DSButton>
@@ -372,11 +371,11 @@ const ProductCardGridPattern = (): JSX.Element => {
                 >
                   MSA 80 C-B
                 </DSHeading>
-                <Rating
+                <DSRating
                   className={styles.rating}
+                  hideLabel
                   value={4.9}
-                  aria={{ 'aria-label': 'Rating: 4.9 out of 5' }}
-                  count={87}
+                  reviewCount={87}
                 />
                 <div className={styles.category}>Chainsaws</div>
                 <div className={styles.description}>
@@ -401,12 +400,11 @@ const ProductCardGridPattern = (): JSX.Element => {
                 <div>
                   <DSButtonRound
                     size='medium'
-                    aria={{ 'aria-label': 'Add to cart' }}
                     iconName='cart-plus'
                     variant='highlight'
                     onClick={() => console.log('Add to cart')}
                   >
-                    Shop
+                    Add to cart
                   </DSButtonRound>
                 </div>
               </DSActionCard.Footer>
@@ -432,6 +430,7 @@ const ProductCardGridPattern = (): JSX.Element => {
                     size='small'
                     variant='ghost'
                     iconName='heart'
+                    onClick={() => console.log('Add to favorites')}
                   >
                     Add to favorites
                   </DSButton>
@@ -462,11 +461,11 @@ const ProductCardGridPattern = (): JSX.Element => {
                 >
                   Socken STRIPES 3er Set Schwarz / Weiß / Grau
                 </DSHeading>
-                <Rating
+                <DSRating
                   className={styles.rating}
+                  hideLabel
                   value={4.5}
-                  aria={{ 'aria-label': 'Rating: 4.5 out of 5' }}
-                  count={154}
+                  reviewCount={154}
                 />
                 <div className={styles.category}>Merchandise</div>
                 <div className={styles.description}>
@@ -492,12 +491,11 @@ const ProductCardGridPattern = (): JSX.Element => {
                 <div>
                   <DSButtonRound
                     size='medium'
-                    aria={{ 'aria-label': 'Add to cart' }}
                     iconName='cart-plus'
                     variant='highlight'
                     onClick={() => console.log('Add to cart')}
                   >
-                    Shop
+                    Add to cart
                   </DSButtonRound>
                 </div>
               </DSActionCard.Footer>
@@ -513,6 +511,7 @@ const ProductCardGridPattern = (): JSX.Element => {
                     size='small'
                     variant='ghost'
                     iconName='heart'
+                    onClick={() => console.log('Add to favorites')}
                   >
                     Add to favorites
                   </DSButton>
@@ -543,11 +542,11 @@ const ProductCardGridPattern = (): JSX.Element => {
                 >
                   RT 4112 SZ
                 </DSHeading>
-                <Rating
+                <DSRating
                   className={styles.rating}
+                  hideLabel
                   value={4.7}
-                  aria={{ 'aria-label': 'Rating: 4.7 out of 5' }}
-                  count={73}
+                  reviewCount={73}
                 />
                 <div className={styles.category}>Riding Lawn Mowers</div>
                 <div className={styles.description}>
@@ -572,12 +571,11 @@ const ProductCardGridPattern = (): JSX.Element => {
                 <div>
                   <DSButtonRound
                     size='medium'
-                    aria={{ 'aria-label': 'Add to cart' }}
                     iconName='cart-plus'
                     variant='highlight'
                     onClick={() => console.log('Add to cart')}
                   >
-                    Shop
+                    Add to cart
                   </DSButtonRound>
                 </div>
               </DSActionCard.Footer>
@@ -592,6 +590,7 @@ const ProductCardGridPattern = (): JSX.Element => {
                     size='small'
                     variant='ghost'
                     iconName='heart'
+                    onClick={() => console.log('Add to favorites')}
                   >
                     Add to favorites
                   </DSButton>
@@ -622,11 +621,11 @@ const ProductCardGridPattern = (): JSX.Element => {
                 >
                   HLA 40 ohne Akku und Ladegerät
                 </DSHeading>
-                <Rating
+                <DSRating
                   className={styles.rating}
+                  hideLabel
                   value={5.0}
-                  aria={{ 'aria-label': 'Rating: 5.0 out of 5' }}
-                  count={98}
+                  reviewCount={98}
                 />
                 <div className={styles.category}>Pole pruner</div>
                 <div className={styles.description}>
@@ -651,12 +650,11 @@ const ProductCardGridPattern = (): JSX.Element => {
                 <div>
                   <DSButtonRound
                     size='medium'
-                    aria={{ 'aria-label': 'Add to cart' }}
                     iconName='cart-plus'
                     variant='highlight'
                     onClick={() => console.log('Add to cart')}
                   >
-                    Shop
+                    Add to cart
                   </DSButtonRound>
                 </div>
               </DSActionCard.Footer>
@@ -682,6 +680,7 @@ const ProductCardGridPattern = (): JSX.Element => {
                     size='small'
                     variant='ghost'
                     iconName='heart'
+                    onClick={() => console.log('Add to favorites')}
                   >
                     Add to favorites
                   </DSButton>

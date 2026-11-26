@@ -7,6 +7,7 @@ import {
   DSCheckbox,
   DSFlag,
   DSHeading,
+  DSRating,
 } from '@stihl-design-system/components';
 import { createFileRoute } from '@tanstack/react-router';
 import { type JSX } from 'react';
@@ -16,7 +17,6 @@ import {
 } from './BatteryIcon/-BatteryIcon';
 import { Price, type PriceDiscount } from './Price/-Price';
 import styles from './ProductCardCarousel.module.scss';
-import { Rating } from './Rating/-Rating';
 import { Status, type StatusVariant } from './Status/-Status';
 
 interface ProductCardBattery {
@@ -229,14 +229,11 @@ const renderProductCard = (product: ProductCardData): JSX.Element => {
         >
           {product.heading}
         </DSHeading>
-        {/* Example implementation of a rating component. Replace with your own rating component if needed. */}
-        <Rating
+        <DSRating
           className={styles.rating}
+          hideLabel
           value={product.rating.value}
-          aria={{
-            'aria-label': `Rating: ${product.rating.value} out of 5`,
-          }}
-          count={product.rating.count}
+          reviewCount={product.rating.count}
         />
         <div className={styles.category}>{product.category}</div>
         <div className={styles.description}>{product.description}</div>
@@ -261,12 +258,11 @@ const renderProductCard = (product: ProductCardData): JSX.Element => {
         <div>
           <DSButtonRound
             size='medium'
-            aria={{ 'aria-label': 'Add to cart' }}
             iconName='cart-plus'
             variant='highlight'
             onClick={() => console.log('Add to cart')}
           >
-            Shop
+            Add to cart
           </DSButtonRound>
         </div>
       </DSActionCard.Footer>
@@ -296,6 +292,7 @@ const renderProductCard = (product: ProductCardData): JSX.Element => {
             size='small'
             variant='ghost'
             iconName='heart'
+            onClick={() => console.log('Add to favorites')}
           >
             Add to favorites
           </DSButton>
@@ -310,7 +307,7 @@ const renderProductCard = (product: ProductCardData): JSX.Element => {
  *
  * This is just an example and can be adjusted to fit your needs.
  *
- * !! The used components inside the card (e.g. Rating, Price, Status) are currently not part of the design system
+ * !! The used components inside the card (e.g. Price, Status) are currently not part of the design system
  * !! and are only implemented for demonstration purposes. They can be replaced with any other components or custom implementations as needed. !!
  *
  */
