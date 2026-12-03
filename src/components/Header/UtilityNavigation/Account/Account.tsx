@@ -27,18 +27,18 @@ export const Account = ({
         onClick={() => setIsAccountPopoverOpen(!isAccountPopoverOpen)}
       >
         <DSActionButton
-          // It's important to use a descriptive aria-label here, since the button contains a visual element only instead of a text label.
-          aria-label='Toggle account menu'
+          // The initials are the visible label of this button. To comply with WCAG 2.5.3 "Label in Name",
+          // the accessible name must contain the visible text, ideally at the beginning. Only hiding the
+          // initials via aria-hidden="true" is not enough: voice control users can still see them and
+          // would say "click MM". Therefore the aria-label starts with the initials, followed by the purpose.
+          aria={{ 'aria-label': 'MM, account menu' }}
           className={styles.avatarButton}
         >
-          {/* Just a decorative element. A screen reader user hearing "M M" would be pretty unhelpful.
-            So we can set aria-hidden="true" to the avatar placeholder. */}
-          <div className={styles.avatar} aria-hidden='true'>
-            MM
-          </div>
+          <div className={styles.avatar}>MM</div>
 
-          {/* If there is an avatar image, use an image tag to display it instead of the avatar placeholder. */}
-          {/* <img src='path/to/avatar.jpg' alt='User Avatar of Max Mustermann' className={styles.avatar} /> */}
+          {/* If there is an avatar image, use an image tag to display it instead of the avatar placeholder.
+            In this case the button has no visible text, so a descriptive aria-label like "Account menu" is sufficient. */}
+          {/* <img src='path/to/avatar.jpg' alt='' className={styles.avatar} /> */}
         </DSActionButton>
       </DSPopover.Anchor>
       <DSPopover.Content>
@@ -56,14 +56,14 @@ export const Account = ({
             </DSLink>
           </div>
           <div>
-            {/* Just a decorative element. A screen reader user hearing "M M" would be pretty unhelpful.
-              So we can set aria-hidden="true" to the avatar placeholder. */}
+            {/* The full name is displayed right next to the avatar, so the initials are purely decorative here
+              and can be hidden from screen readers via aria-hidden="true". */}
             <div className={styles.avatar} aria-hidden='true'>
               MM
             </div>
 
             {/* If there is an avatar image, use an image tag to display it instead of the avatar placeholder. */}
-            {/* <img src='path/to/avatar.jpg' alt='User Avatar of Max Mustermann' className={styles.avatar} /> */}
+            {/* <img src='path/to/avatar.jpg' alt='' className={styles.avatar} /> */}
           </div>
         </div>
         <div className={styles.horizontalDivider} />
